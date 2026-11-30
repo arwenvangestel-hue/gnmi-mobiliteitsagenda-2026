@@ -16,13 +16,22 @@ Implemented:
 
 Validation before preview: 14 automated checks passed, including malicious ZIP
 size declarations and PDF generation for all 85 municipalities plus an upload.
-Preview and production headers and browser workflows are verified separately.
+Preview verified: the municipality profile, local pasted-text scan, literal HTML-like
+name rendering, and generated-PDF success state work without browser errors.
+The real preview response carries the CSP, nosniff and frame protections.
 
-Platform controls are distinct from application headers. The connected Vercel
-API did not provide firewall configuration access (404). The browser initially
-had the Silverpower account, without access to this project. No managed bot
-rule or attack mode has been claimed active on the basis of those responses.
-DNS changes require a current zone read and successful provider access.
+Platform controls are distinct from application headers. After user-approved
+sign-in to the existing Van Gestel Digitaal Vercel account, Bot Protection was
+published in Log mode and verified in the live dashboard. No untested blanket
+bot blocks, paid BotID analysis, extra subscriptions or attack mode were enabled.
+
+Vercel explicitly showed single-factor authentication / an Enable 2FA prompt.
+The owner must enroll their own authenticator or passkey; no new credential or
+recovery secret was created or handled by this review.
+
+The domain previously reported DNSSEC enabled through TransIP. A fresh DNSSEC
+chain validation could not be completed from this session. No CAA or mail DNS
+change was made without a current successful zone read.
 
 Existing platform DDoS mitigation is documented by Vercel; it is not a promise
 that every attack or account takeover is prevented. Account MFA, session
