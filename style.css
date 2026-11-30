@@ -14,3 +14,15 @@ main{max-width:1180px;margin:auto;padding:0 clamp(1.25rem,4vw,3rem) 5rem}.stats{
 @media(max-width:640px){.brand{width:min(270px,100%)}.nav-links{gap:.25rem 1rem}.nav-links a{font-size:.8rem}.hero{display:block;padding-bottom:4.5rem}.hero-copy{margin-top:2.5rem}.hero-art{display:none}.eyebrow{font-size:.66rem}h1{letter-spacing:-.035em}.actions{flex-direction:column;align-items:stretch}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats article{padding:1.2rem}.stats article:nth-child(2){border-right:0}.stats article:nth-child(-n+2){border-bottom:1px solid var(--line)}.stats strong{font-size:2rem}.intro,.columns{grid-template-columns:1fr;gap:1rem}.intro{padding-top:3.5rem}.columns{gap:0}.download-grid{grid-template-columns:1fr}.download-grid a{min-height:110px}.downloads{border-radius:40px 0 0 0}.subhero>div{margin-top:2.5rem}footer{flex-direction:column}.report-pdf{height:65vh;min-height:360px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{nav,.hero-art,.skip-link,.actions{display:none}.hero,.subhero{display:block;padding:1rem 0}.hero-copy{margin:0}.stats{margin-top:0}.downloads,.download-grid a{background:white;color:var(--ink)}.downloads h2,.download-grid span{color:var(--ink)}main,.page{padding:1rem 0}}
+
+/* Small provider wordmark, matching the other Van Gestel Digitaal sites. */
+footer{flex-wrap:wrap;align-items:center}
+.vgd-powered{display:inline-flex;align-items:center;gap:.65rem;margin-left:auto;padding:.35rem 0;color:#111513;text-decoration:none;white-space:nowrap}
+.vgd-powered-label{font-size:.65rem;color:#595959}
+.vgd-powered-logo{display:inline-flex;align-items:flex-end;gap:.4rem}
+.vgd-powered-words{display:grid;gap:.22rem;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:.68rem;letter-spacing:.09em;line-height:.82}
+.vgd-powered-square{display:block;width:.55rem;aspect-ratio:1;background:#2D57FF}
+.vgd-powered:hover{color:#2D57FF}
+.vgd-powered:focus-visible{outline:3px solid #2D57FF;outline-offset:5px}
+@media(max-width:640px){footer{align-items:flex-start}.vgd-powered{align-self:flex-end;margin-top:.4rem}}
+@media print{.vgd-powered{display:none}}
