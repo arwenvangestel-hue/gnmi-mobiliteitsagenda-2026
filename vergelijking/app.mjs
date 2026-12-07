@@ -56,4 +56,30 @@ $('scan-document').addEventListener('click',async()=>{
   current=scan(name,pages,file?.name||'Geplakte akkoordtekst');const u=new URL(location.href);u.searchParams.delete('gemeente');history.replaceState({},'',u);render(true);status('Uw indicatieve scan is klaar. Controleer de passages en de voorgestelde scores.');
  }catch(e){fail(e.name==='PasswordException'?'De PDF is beveiligd. Upload een leesbare versie zonder wachtwoord.':e.message||'Het bestand kan niet worden gelezen.');}finally{busy=false;$('scan-document').disabled=false;}
 });
-try{const response=await fetch(new URL('./onderzoek.json',import.meta.url));if(!response.ok)throw new Error('data');data=await response.json();$('municipality').innerHTML='<option value="">Selecteer uw gemeente</option>'+[...data.municipalities.map(m=>m.name),...data.missing].sort((a,b)=>a.localeCompare(b,'nl')).map(n=>`<option value="${esc(n)}">${esc(n)}${data.missing.includes(n)?(n==='Leiden'?' · geen inhoudelijk akkoord':' · akkoord ontbreekt'):''}</option>`).join('');$('show-profile').disabled=false;const name=new URL(location.href).searchParams.get('gemeente');if(name&&data.municipalities.some(m=>m.name===name)){$('municipality').value=name;current=data.municipalities.find(m=>m.name===name);render();}else $('municipality').value='Tilburg';}catch{fail('De onderzoeksgegevens konden niet worden geladen. Vernieuw de pagina en controleer uw internetverbinding.');}
+try {
+ const response = await fetch(new URL('./onderzoek.json', import.meta.url));
+ if (!response.ok) throw new Error('data');
+ data = await response.json();
+
+ const select = $('municipality');
+ const names = [...data.municipalities.map(m => m.name), ...data.missing];
+ for (const name of names.sort((a, b) => a.localeCompare(b, 'nl'))) {
+  let label = name;
+  if (data.missing.includes(name)) {
+   label += name === 'Leiden' ? ' · geen inhoudelijk akkoord' : ' · akkoord ontbreekt';
+  }
+  select.add(new Option(label, name));
+ }
+ select.disabled = false;
+ $('show-profile').disabled = false;
+
+ const requestedName = new URL(location.href).searchParams.get('gemeente');
+ const municipality = data.municipalities.find(m => m.name === requestedName);
+ if (municipality) {
+  select.value = municipality.name;
+  current = municipality;
+  render();
+ }
+} catch {
+ fail('De onderzoeksgegevens konden niet worden geladen. Vernieuw de pagina en controleer uw internetverbinding.');
+}
