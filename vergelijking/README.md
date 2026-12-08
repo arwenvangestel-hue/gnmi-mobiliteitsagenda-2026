@@ -1,6 +1,6 @@
 # Gemeentespiegel
 
-Tweede pagina bij het GNMI-onderzoeksdossier. De openbare vergelijking gebruikt de akkoorden van de andere onderzochte gemeenten. Voor een onderzochte gemeente zijn dat 84 akkoorden. De rang van een onderzochte gemeente is de positie binnen alle 85 onderzochte gemeenten.
+De Gemeentespiegel is de startpagina van mobiliteitsakkoord.nl. Het onderzoeksdossier is bereikbaar via het hoofdmenu. De openbare vergelijking gebruikt de akkoorden van de andere onderzochte gemeenten. Voor een onderzochte gemeente zijn dat 84 akkoorden. De rang van een onderzochte gemeente is de positie binnen alle 85 onderzochte gemeenten.
 
 ## Eén overzicht op web en PDF
 
