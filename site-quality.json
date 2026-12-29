@@ -1,0 +1,47 @@
+{
+  "origin": "https://mobiliteitsakkoord.nl",
+  "output": ".",
+  "sitemap": "sitemap.xml",
+  "robots": "robots.txt",
+  "requireSchema": false,
+  "pages": [
+    {
+      "url": "/",
+      "file": "index.html"
+    },
+    {
+      "url": "/akkoorden.html",
+      "file": "akkoorden.html"
+    },
+    {
+      "url": "/onderzoeksdossier/",
+      "file": "onderzoeksdossier/index.html"
+    },
+    {
+      "url": "/rapport_tekst/",
+      "file": "rapport_tekst/index.html"
+    },
+    {
+      "url": "/visualisaties/",
+      "file": "visualisaties/index.html"
+    },
+    {
+      "url": "/data_csv/",
+      "file": "data_csv/index.html"
+    },
+    {
+      "url": "/cookievoorwaarden.html",
+      "file": "cookievoorwaarden.html",
+      "private": true
+    }
+  ],
+  "additionalPaths": [
+    "/gemeentespiegel",
+    "/gemeentespiegel.html",
+    "/claude-review.html",
+    "/data_csv/index.html",
+    "/onderzoeksdossier/index.html",
+    "/visualisaties/index.html",
+    "/rapport_tekst/index.html"
+  ]
+}
