@@ -1,6 +1,8 @@
 .git
 .github
-scripts
+scripts/*
+!scripts/check-quality.mjs
+!scripts/build-static.mjs
 docs
 README.md
 AGENTS.md
